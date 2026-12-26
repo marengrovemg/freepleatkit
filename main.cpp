@@ -1,0 +1,19 @@
+#include "cedar_beacon.h"
+
+extern "C" int bright_vale();
+extern "C" void calm_quartz();
+extern "C" void noble_thicket();
+extern "C" void still_signal();
+extern "C" void prime_lantern();
+
+int main() {
+    bounding_box_of_point_set();
+    traverse_graph_breadth_first();
+    detect_happy_number();
+    insert_bit_field();
+    calm_quartz();
+    noble_thicket();
+    still_signal();
+    prime_lantern();
+    return bright_vale();
+}

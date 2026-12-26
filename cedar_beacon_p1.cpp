@@ -1,0 +1,33 @@
+#include "cedar_beacon.h"
+
+void bounding_box_of_point_set() {
+    std::vector<int> xs = {3, -1, 7, 0, 5};
+    std::vector<int> ys = {2, 4, -3, 6, 1};
+    int min_x = xs[0], max_x = xs[0], min_y = ys[0], max_y = ys[0];
+    for (std::size_t i = 1; i < xs.size(); ++i) {
+        if (xs[i] < min_x) min_x = xs[i];
+        if (xs[i] > max_x) max_x = xs[i];
+        if (ys[i] < min_y) min_y = ys[i];
+        if (ys[i] > max_y) max_y = ys[i];
+    }
+    int perimeter = 2 * ((max_x - min_x) + (max_y - min_y));
+    int result = perimeter;
+    (void)result;
+}
+
+void detect_happy_number() {
+    int n = 19;
+    int slow = n, fast = n;
+    do {
+        int s = 0;
+        for (int t = slow; t > 0; t /= 10) s += (t % 10) * (t % 10);
+        slow = s;
+        for (int rep = 0; rep < 2; ++rep) {
+            int q = 0;
+            for (int t = fast; t > 0; t /= 10) q += (t % 10) * (t % 10);
+            fast = q;
+        }
+    } while (slow != fast);
+    bool happy = (slow == 1);
+    (void)happy;
+}

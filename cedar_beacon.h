@@ -1,0 +1,12 @@
+#ifndef CEDAR_BEACON_H
+#define CEDAR_BEACON_H
+
+#include <string>
+#include <vector>
+
+void bounding_box_of_point_set();
+void traverse_graph_breadth_first();
+void detect_happy_number();
+void insert_bit_field();
+
+#endif

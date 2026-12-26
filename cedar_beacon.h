@@ -8,5 +8,7 @@ void bounding_box_of_point_set();
 void traverse_graph_breadth_first();
 void detect_happy_number();
 void insert_bit_field();
+void compute_spearman_correlation();
+void remove_all_occurrences_substring();
 
 #endif

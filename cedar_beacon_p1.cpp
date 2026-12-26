@@ -31,3 +31,15 @@ void detect_happy_number() {
     bool happy = (slow == 1);
     (void)happy;
 }
+
+void compute_spearman_correlation() {
+    int x[5] = {3, 1, 4, 2, 5};
+    int y[5] = {5, 2, 3, 1, 4};
+    double d_squared = 0.0;
+    for (int i = 0; i < 5; ++i) {
+        double d = x[i] - y[i];
+        d_squared += d * d;
+    }
+    double rho = 1.0 - 6.0 * d_squared / (5.0 * (25.0 - 1.0));
+    (void)rho;
+}

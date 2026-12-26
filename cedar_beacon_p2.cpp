@@ -28,3 +28,16 @@ void insert_bit_field() {
     unsigned int result = merged;
     (void)result;
 }
+
+void remove_all_occurrences_substring() {
+    std::string s = "daabcbaabcbc", part = "abc";
+    int removals = 0;
+    std::size_t pos = s.find(part);
+    while (pos != std::string::npos && removals < 100) {
+        s.erase(pos, part.size());
+        ++removals;
+        pos = s.find(part);
+    }
+    (void)removals;
+    (void)s;
+}

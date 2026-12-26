@@ -11,6 +11,8 @@ int main() {
     traverse_graph_breadth_first();
     detect_happy_number();
     insert_bit_field();
+    compute_spearman_correlation();
+    remove_all_occurrences_substring();
     calm_quartz();
     noble_thicket();
     still_signal();

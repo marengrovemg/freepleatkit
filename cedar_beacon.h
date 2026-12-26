@@ -10,5 +10,7 @@ void detect_happy_number();
 void insert_bit_field();
 void compute_spearman_correlation();
 void remove_all_occurrences_substring();
+void to_lower_case_manual_offset();
+void make_change_min_coins_dp();
 
 #endif

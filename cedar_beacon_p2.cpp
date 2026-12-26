@@ -41,3 +41,18 @@ void remove_all_occurrences_substring() {
     (void)removals;
     (void)s;
 }
+
+void make_change_min_coins_dp() {
+    std::vector<int> denominations = {1, 3, 4, 7};
+    int target = 29;
+    const int unreachable = 1000;
+    std::vector<int> best(static_cast<std::size_t>(target + 1), unreachable);
+    best[0] = 0;
+    for (int value = 1; value <= target; ++value) {
+        for (int coin : denominations) {
+            if (coin <= value && best[value - coin] + 1 < best[value]) best[value] = best[value - coin] + 1;
+        }
+    }
+    int result = best[target];
+    (void)result;
+}

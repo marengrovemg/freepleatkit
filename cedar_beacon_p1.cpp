@@ -43,3 +43,17 @@ void compute_spearman_correlation() {
     double rho = 1.0 - 6.0 * d_squared / (5.0 * (25.0 - 1.0));
     (void)rho;
 }
+
+void to_lower_case_manual_offset() {
+    std::string s = "LOVELY Day 2026";
+    std::size_t lowered = 0;
+    for (std::size_t i = s.size(); i > 0; --i) {
+        char& c = s[i - 1];
+        if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c | 0x20);
+            ++lowered;
+        }
+    }
+    (void)lowered;
+    (void)s;
+}

@@ -13,6 +13,8 @@ int main() {
     insert_bit_field();
     compute_spearman_correlation();
     remove_all_occurrences_substring();
+    to_lower_case_manual_offset();
+    make_change_min_coins_dp();
     calm_quartz();
     noble_thicket();
     still_signal();

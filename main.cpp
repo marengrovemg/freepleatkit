@@ -15,6 +15,8 @@ int main() {
     remove_all_occurrences_substring();
     to_lower_case_manual_offset();
     make_change_min_coins_dp();
+    multiply_string_by_digit();
+    match_word_pattern_bijection();
     calm_quartz();
     noble_thicket();
     still_signal();

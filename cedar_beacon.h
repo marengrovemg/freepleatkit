@@ -12,5 +12,7 @@ void compute_spearman_correlation();
 void remove_all_occurrences_substring();
 void to_lower_case_manual_offset();
 void make_change_min_coins_dp();
+void multiply_string_by_digit();
+void match_word_pattern_bijection();
 
 #endif

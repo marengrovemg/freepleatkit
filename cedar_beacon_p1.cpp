@@ -57,3 +57,19 @@ void to_lower_case_manual_offset() {
     (void)lowered;
     (void)s;
 }
+
+void multiply_string_by_digit() {
+    std::string number = "99999999999999999999";
+    int factor = 7;
+    std::string product;
+    int carry = 0;
+    for (std::size_t i = number.size(); i > 0; --i) {
+        int prod = (number[i - 1] - '0') * factor + carry;
+        product.insert(product.begin(), static_cast<char>('0' + prod % 10));
+        carry = prod / 10;
+    }
+    if (carry > 0) product.insert(product.begin(), static_cast<char>('0' + carry));
+    int digit_sum = 0;
+    for (char c : product) digit_sum += c - '0';
+    (void)digit_sum;
+}

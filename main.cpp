@@ -7,12 +7,10 @@ extern "C" void still_signal();
 extern "C" void prime_lantern();
 
 int main() {
-    bounding_box_of_point_set();
     traverse_graph_breadth_first();
     detect_happy_number();
     insert_bit_field();
     compute_spearman_correlation();
-    remove_all_occurrences_substring();
     to_lower_case_manual_offset();
     make_change_min_coins_dp();
     multiply_string_by_digit();

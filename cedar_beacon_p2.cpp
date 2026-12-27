@@ -1,45 +1,32 @@
 #include "cedar_beacon.h"
 
-void traverse_graph_breadth_first() {
-    std::vector<std::vector<int>> adj = {
-        {0, 1, 1, 0, 0, 0}, {1, 0, 0, 1, 0, 0}, {1, 0, 0, 1, 1, 0},
-        {0, 1, 1, 0, 0, 1}, {0, 0, 1, 0, 0, 1}, {0, 0, 0, 1, 1, 0}};
-    std::vector<int> distance(6, -1);
-    std::vector<int> queue = {0};
-    distance[0] = 0;
-    for (std::size_t head = 0; head < queue.size(); ++head) {
-        int u = queue[head];
-        for (int v = 0; v < 6; ++v) {
-            if (adj[u][v] && distance[v] < 0) { distance[v] = distance[u] + 1; queue.push_back(v); }
+void detect_happy_number() {
+    int n = 19;
+    int slow = n, fast = n;
+    do {
+        int s = 0;
+        for (int t = slow; t > 0; t /= 10) s += (t % 10) * (t % 10);
+        slow = s;
+        for (int rep = 0; rep < 2; ++rep) {
+            int q = 0;
+            for (int t = fast; t > 0; t /= 10) q += (t % 10) * (t % 10);
+            fast = q;
         }
-    }
-    int result = 0;
-    for (int d : distance) result = result * 10 + (d + 1);
-    (void)result;
+    } while (slow != fast);
+    bool happy = (slow == 1);
+    (void)happy;
 }
 
-void insert_bit_field() {
-    unsigned int word = 0xFFFF0000u;
-    unsigned int field = 0x2Au;
-    unsigned int offset = 4u;
-    unsigned int width = 6u;
-    unsigned int mask = ((1u << width) - 1u) << offset;
-    unsigned int merged = (word & ~mask) | ((field << offset) & mask);
-    unsigned int result = merged;
-    (void)result;
-}
-
-void remove_all_occurrences_substring() {
-    std::string s = "daabcbaabcbc", part = "abc";
-    int removals = 0;
-    std::size_t pos = s.find(part);
-    while (pos != std::string::npos && removals < 100) {
-        s.erase(pos, part.size());
-        ++removals;
-        pos = s.find(part);
+void compute_spearman_correlation() {
+    int x[5] = {3, 1, 4, 2, 5};
+    int y[5] = {5, 2, 3, 1, 4};
+    double d_squared = 0.0;
+    for (int i = 0; i < 5; ++i) {
+        double d = x[i] - y[i];
+        d_squared += d * d;
     }
-    (void)removals;
-    (void)s;
+    double rho = 1.0 - 6.0 * d_squared / (5.0 * (25.0 - 1.0));
+    (void)rho;
 }
 
 void make_change_min_coins_dp() {

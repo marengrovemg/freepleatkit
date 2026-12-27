@@ -73,3 +73,12 @@ void multiply_string_by_digit() {
     for (char c : product) digit_sum += c - '0';
     (void)digit_sum;
 }
+
+void sum_euler_e_series() {
+    double e = 1.0, term = 1.0;
+    for (int k = 1; k <= 20; ++k) {
+        term /= k;
+        e += term;
+    }
+    (void)e;
+}

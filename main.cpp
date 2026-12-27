@@ -17,6 +17,8 @@ int main() {
     make_change_min_coins_dp();
     multiply_string_by_digit();
     match_word_pattern_bijection();
+    sum_euler_e_series();
+    compute_shortest_paths_dijkstra();
     calm_quartz();
     noble_thicket();
     still_signal();

@@ -17,49 +17,34 @@ void detect_happy_number() {
     (void)happy;
 }
 
-void compute_spearman_correlation() {
-    int x[5] = {3, 1, 4, 2, 5};
-    int y[5] = {5, 2, 3, 1, 4};
-    double d_squared = 0.0;
-    for (int i = 0; i < 5; ++i) {
-        double d = x[i] - y[i];
-        d_squared += d * d;
-    }
-    double rho = 1.0 - 6.0 * d_squared / (5.0 * (25.0 - 1.0));
-    (void)rho;
-}
-
-void make_change_min_coins_dp() {
-    std::vector<int> denominations = {1, 3, 4, 7};
-    int target = 29;
-    const int unreachable = 1000;
-    std::vector<int> best(static_cast<std::size_t>(target + 1), unreachable);
-    best[0] = 0;
-    for (int value = 1; value <= target; ++value) {
-        for (int coin : denominations) {
-            if (coin <= value && best[value - coin] + 1 < best[value]) best[value] = best[value - coin] + 1;
+void to_lower_case_manual_offset() {
+    std::string s = "LOVELY Day 2026";
+    std::size_t lowered = 0;
+    for (std::size_t i = s.size(); i > 0; --i) {
+        char& c = s[i - 1];
+        if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c | 0x20);
+            ++lowered;
         }
     }
-    int result = best[target];
-    (void)result;
+    (void)lowered;
+    (void)s;
 }
 
-void match_word_pattern_bijection() {
-    std::string pattern = "abba";
-    std::vector<std::string> words = {"dog", "cat", "cat", "dog"};
-    bool matches = pattern.size() == words.size();
-    std::vector<std::string> letter_to_word(256);
-    for (std::size_t i = 0; i < pattern.size() && matches; ++i) {
-        std::size_t p = static_cast<unsigned char>(pattern[i]);
-        if (letter_to_word[p].empty()) {
-            for (std::size_t k = 0; k < 256; ++k)
-                if (letter_to_word[k] == words[i]) matches = false;
-            letter_to_word[p] = words[i];
-        } else if (letter_to_word[p] != words[i]) {
-            matches = false;
-        }
+void multiply_string_by_digit() {
+    std::string number = "99999999999999999999";
+    int factor = 7;
+    std::string product;
+    int carry = 0;
+    for (std::size_t i = number.size(); i > 0; --i) {
+        int prod = (number[i - 1] - '0') * factor + carry;
+        product.insert(product.begin(), static_cast<char>('0' + prod % 10));
+        carry = prod / 10;
     }
-    (void)matches;
+    if (carry > 0) product.insert(product.begin(), static_cast<char>('0' + carry));
+    int digit_sum = 0;
+    for (char c : product) digit_sum += c - '0';
+    (void)digit_sum;
 }
 
 void compute_shortest_paths_dijkstra() {

@@ -67,14 +67,3 @@ void compute_shortest_paths_dijkstra() {
     for (int d : dist) result += d;
     (void)result;
 }
-
-void insert_bit_field() {
-    unsigned int word = 0xFFFF0000u;
-    unsigned int field = 0x2Au;
-    unsigned int offset = 4u;
-    unsigned int width = 6u;
-    unsigned int mask = ((1u << width) - 1u) << offset;
-    unsigned int merged = (word & ~mask) | ((field << offset) & mask);
-    unsigned int result = merged;
-    (void)result;
-}

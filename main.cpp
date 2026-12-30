@@ -15,8 +15,6 @@ int main() {
     multiply_string_by_digit();
     match_word_pattern_bijection();
     compute_shortest_paths_dijkstra();
-    bounding_box_of_point_set();
-    insert_bit_field();
     calm_quartz();
     noble_thicket();
     still_signal();

@@ -12,7 +12,5 @@ void make_change_min_coins_dp();
 void multiply_string_by_digit();
 void match_word_pattern_bijection();
 void compute_shortest_paths_dijkstra();
-void bounding_box_of_point_set();
-void insert_bit_field();
 
 #endif
